@@ -15,7 +15,7 @@ vim.api.nvim_set_hl(0, "TelescopeBorder", { fg = "#89b4fa" })
 local actions = require("telescope.actions")
 require("telescope").setup({
 	defaults = {
-		file_ignore_patterns = { ".git/", "%.csv", ".venv", ".node_modules", "node_modules", ".svelte-kit", ".vscode" },
+		file_ignore_patterns = { "%.git/", "%.csv$", "%.venv/", "node_modules/", "%.svelte%-kit/", "%.vscode/" },
 	},
 	pickers = {
 		buffers = {
@@ -51,12 +51,6 @@ require("telescope").setup({
 		file_browser = {
 			theme = "ivy",
 			hijack_netrw = true,
-			mappings = {
-				i = { ["<A-i>"] = require("telescope._extensions.file_browser.actions").toggle_respect_gitignore },
-			},
-			n = {
-				["<A-i>"] = require("telescope._extensions.file_browser.actions").toggle_respect_gitignore,
-			},
 		},
 		["ui-select"] = {
 			require("telescope.themes").get_dropdown({

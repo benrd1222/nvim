@@ -83,6 +83,10 @@ Keymap("n", "<leader>ff", function()
 	builtin.find_files({ hidden = true })
 end)
 
+Keymap("n", "<leader>fa", function()
+	builtin.find_files({ hidden = true, no_ignore = true })
+end)
+
 Keymap("n", "<space>fn", function()
 	local full_path = vim.api.nvim_buf_get_name(0)
 	local dir = vim.fn.fnamemodify(full_path, ":h")
