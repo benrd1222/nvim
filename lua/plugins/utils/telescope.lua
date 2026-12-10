@@ -51,6 +51,12 @@ require("telescope").setup({
 		file_browser = {
 			theme = "ivy",
 			hijack_netrw = true,
+			mappings = {
+				i = { ["<A-i>"] = require("telescope._extensions.file_browser.actions").toggle_respect_gitignore },
+			},
+			n = {
+				["<A-i>"] = require("telescope._extensions.file_browser.actions").toggle_respect_gitignore,
+			},
 		},
 		["ui-select"] = {
 			require("telescope.themes").get_dropdown({
