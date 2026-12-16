@@ -33,3 +33,20 @@ require("scrollEOF").setup({
 	-- List of modes to disable scrollEOF for. see https://neovim.io/doc/user/builtin.html#mode()
 	disabled_modes = { "t", "nt" },
 })
+
+do
+  local au = vim.api.nvim_get_autocmds({ group = "ScrollEOF", event = "WinResized" })[1]
+  if au and au.callback then
+    vim.api.nvim_del_autocmd(au.id)
+    vim.api.nvim_create_autocmd({ "WinResized", "WinEnter" }, {
+      group = "ScrollEOF",
+      pattern = "*",
+      callback = function(ev)
+        local ok, err = pcall(au.callback, ev)
+        if not ok and not tostring(err):find("Invalid window id") then
+          error(err)
+        end
+      end,
+    })
+  end
+end
