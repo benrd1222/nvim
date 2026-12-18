@@ -74,6 +74,7 @@ require("blink.cmp").setup({
 
 	keymap = {
 		["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+		["<S-Tab>"] = { "select_and_accept", "fallback" },
 	},
 
 	signature = {
